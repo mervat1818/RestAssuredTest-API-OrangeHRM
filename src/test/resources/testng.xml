@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    TestNG Suite Configuration
+    ===========================
+    Suite:  OrangeHRM Recruitment API Tests
+    Tests:  CandidateApiTest (add + delete candidate via REST APIs)
+-->
+
+<suite name="OrangeHRM Recruitment API Suite"
+       verbose="2"
+       thread-count="1">
+
+    <test name="Candidate API Tests">
+        <classes>
+            <class name="com.orangehrm.api.tests.CandidateApiTest"/>
+        </classes>
+    </test>
+
+</suite>
