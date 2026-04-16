@@ -5,3 +5,9 @@ target/
 .vscode/
 *.log
 surefire-reports/
+allure-results/
+.env
+/target/
+.allure/
+
+
