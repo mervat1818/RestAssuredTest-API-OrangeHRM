@@ -62,4 +62,50 @@ public class CandidateService {
     public Response deleteCandidate(int id) {
         return deleteCandidates(List.of(id));
     }
+
+    // أضيفيها في نهاية CandidateService.java
+
+public Response addCandidateWithoutBody() {
+    return given()
+            .spec(ApiClient.INSTANCE.getSpec())
+            .contentType(ContentType.JSON)
+            .when()
+            .post(ApiConfig.CANDIDATES_ENDPOINT)
+            .then()
+            .extract()
+            .response();
+}
+
+public Response addCandidateWithInvalidData(CandidateRequest candidate) {
+    return given()
+            .spec(ApiClient.INSTANCE.getSpec())
+            .contentType(ContentType.JSON)
+            .body(candidate)
+            .when()
+            .post(ApiConfig.CANDIDATES_ENDPOINT)
+            .then()
+            .extract()
+            .response();
+}
+
+public Response deleteWithInvalidId(int invalidId) {
+    return deleteCandidate(invalidId);
+}
+
+public Response deleteWithEmptyList() {
+    DeleteCandidateRequest body = DeleteCandidateRequest.builder()
+            .ids(List.of())
+            .build();
+
+    return given()
+            .spec(ApiClient.INSTANCE.getSpec())
+            .contentType(ContentType.JSON)
+            .body(body)
+            .when()
+            .delete(ApiConfig.CANDIDATES_ENDPOINT)
+            .then()
+            .extract()
+            .response();
+}
+
 }
