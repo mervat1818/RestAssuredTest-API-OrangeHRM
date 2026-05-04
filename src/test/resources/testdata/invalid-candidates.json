@@ -1,0 +1,39 @@
+[
+  {
+    "description": "Missing Required Fields (firstName, email)",
+    "payload": {
+      "lastName": "Test"
+    },
+    "setValidVacancy": false
+  },
+  {
+    "description": "Invalid Email Format",
+    "payload": {
+      "firstName": "Test",
+      "lastName": "Invalid",
+      "email": "not-a-valid-email",
+      "contactNumber": "0123456789"
+    },
+    "setValidVacancy": true
+  },
+  {
+    "description": "Non-existing Vacancy ID",
+    "payload": {
+      "firstName": "Test",
+      "lastName": "Vacancy",
+      "email": "testvacancy@test.com",
+      "vacancyId": 999999
+    },
+    "setValidVacancy": false
+  },
+  {
+    "description": "Invalid Date Format",
+    "payload": {
+      "firstName": "Test",
+      "lastName": "Date",
+      "email": "testdate@test.com",
+      "dateOfApplication": "invalid-date-format"
+    },
+    "setValidVacancy": true
+  }
+]

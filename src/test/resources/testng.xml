@@ -13,4 +13,10 @@
             <class name="com.orangehrm.api.tests.CandidateApiTest"/>
         </classes>
     </test>
+
+    <test name="Employee API Tests">
+        <classes>
+            <class name="com.orangehrm.api.tests.EmployeeApiTest"/>
+        </classes>
+    </test>
 </suite>
